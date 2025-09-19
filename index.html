@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Network - Connect & Grow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Alumni Network</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#jobs" class="nav-link" onclick="showSection('jobs')">Jobs</a></li>
+                    <li><a href="#events" class="nav-link" onclick="showSection('events')">Events</a></li>
+                    <li><a href="#alumni" class="nav-link" onclick="showSection('alumni')">Alumni</a></li>
+                    <li><a href="#chat" class="nav-link" onclick="showSection('chat')">Messages</a></li>
+                    <li><a href="#dashboard" class="nav-link" id="dashboard-link" style="display:none;">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" id="auth-link" onclick="showSection('register')">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h1>Connect with Alumni. Build Your Future.</h1>
+                    <p>Join our alumni network to discover job opportunities, connect with professionals, and attend exclusive events.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showSection('register')">Join Network</button>
+                        <button class="btn btn-secondary" onclick="showSection('jobs')">Browse Jobs</button>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3 id="alumni-count">0</h3>
+                        <p>Active Alumni</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="job-count">0</h3>
+                        <p>Job Openings</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="event-count">0</h3>
+                        <p>Upcoming Events</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration/Login Section -->
+        <section id="register" class="section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-form" id="login-form">
+                        <h2>Login</h2>
+                        <form onsubmit="handleLogin(event)">
+                            <input type="email" placeholder="Email" required>
+                            <input type="password" placeholder="Password" required>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                        <p>Don't have an account? <a href="#" onclick="toggleAuthMode()">Register here</a></p>
+                    </div>
+
+                    <div class="auth-form hidden" id="register-form">
+                        <h2>Register</h2>
+                        <div class="user-type-selector">
+                            <label>
+                                <input type="radio" name="userType" value="student" checked>
+                                Student
+                            </label>
+                            <label>
+                                <input type="radio" name="userType" value="alumni">
+                                Alumni
+                            </label>
+                        </div>
+                        <form onsubmit="handleRegister(event)">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="Email" required>
+                            <input type="password" placeholder="Password" required>
+                            <input type="text" placeholder="College/University" required>
+                            <input type="text" placeholder="Course/Department" required>
+                            <input type="number" placeholder="Graduation Year" required>
+                            
+                            <div id="alumni-fields" class="hidden">
+                                <input type="text" placeholder="Company">
+                                <input type="text" placeholder="Job Title">
+                                <input type="text" placeholder="LinkedIn Profile">
+                                <input type="text" placeholder="Location">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                        <p>Already have an account? <a href="#" onclick="toggleAuthMode()">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="jobs" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Job Opportunities</h2>
+                    <button class="btn btn-primary" onclick="showJobForm()" id="post-job-btn">Post Job</button>
+                </div>
+                
+                <div class="filters">
+                    <select id="location-filter">
+                        <option value="">All Locations</option>
+                    </select>
+                    <select id="company-filter">
+                        <option value="">All Companies</option>
+                    </select>
+                    <input type="text" id="search-jobs" placeholder="Search jobs...">
+                </div>
+
+                <div class="jobs-grid" id="jobs-container">
+                    <!-- Jobs will be dynamically loaded here -->
+                </div>
+
+                <!-- Job Posting Form -->
+                <div id="job-form-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close" onclick="hideJobForm()">&times;</span>
+                        <h3>Post a Job</h3>
+                        <form onsubmit="handleJobPost(event)">
+                            <input type="text" placeholder="Job Title" required>
+                            <input type="text" placeholder="Company" required>
+                            <input type="text" placeholder="Location" required>
+                            <select required>
+                                <option value="">Job Type</option>
+                                <option value="full-time">Full Time</option>
+                                <option value="part-time">Part Time</option>
+                                <option value="internship">Internship</option>
+                                <option value="contract">Contract</option>
+                            </select>
+                            <textarea placeholder="Job Description" rows="4" required></textarea>
+                            <textarea placeholder="Requirements" rows="3" required></textarea>
+                            <input type="text" placeholder="Skills Required">
+                            <input type="text" placeholder="Salary Range">
+                            <button type="submit" class="btn btn-primary">Post Job</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Job Application Modal -->
+                <div id="application-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close" onclick="hideApplicationModal()">&times;</span>
+                        <h3>Apply for Job</h3>
+                        <form onsubmit="handleJobApplication(event)">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="Email" required>
+                            <input type="tel" placeholder="Phone Number" required>
+                            <textarea placeholder="Cover Letter" rows="4" required></textarea>
+                            <input type="text" placeholder="LinkedIn Profile">
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>College Events</h2>
+                    <button class="btn btn-primary" onclick="showEventForm()" id="post-event-btn">Create Event</button>
+                </div>
+
+                <div class="events-grid" id="events-container">
+                    <!-- Events will be dynamically loaded here -->
+                </div>
+
+                <!-- Event Form Modal -->
+                <div id="event-form-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close" onclick="hideEventForm()">&times;</span>
+                        <h3>Create Event</h3>
+                        <form onsubmit="handleEventPost(event)">
+                            <input type="text" placeholder="Event Title" required>
+                            <input type="date" placeholder="Event Date" required>
+                            <input type="time" placeholder="Event Time" required>
+                            <input type="text" placeholder="Location" required>
+                            <textarea placeholder="Event Description" rows="4" required></textarea>
+                            <select required>
+                                <option value="">Event Type</option>
+                                <option value="seminar">Seminar</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="networking">Networking</option>
+                                <option value="guest-lecture">Guest Lecture</option>
+                                <option value="alumni-meet">Alumni Meet</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alumni Directory Section -->
+        <section id="alumni" class="section">
+            <div class="container">
+                <h2>Alumni Directory</h2>
+                <div class="search-filter">
+                    <input type="text" id="search-alumni" placeholder="Search alumni...">
+                    <select id="company-filter-alumni">
+                        <option value="">All Companies</option>
+                    </select>
+                    <select id="location-filter-alumni">
+                        <option value="">All Locations</option>
+                    </select>
+                </div>
+
+                <div class="alumni-grid" id="alumni-container">
+                    <!-- Alumni profiles will be dynamically loaded here -->
+                </div>
+
+                <!-- Alumni Profile Modal -->
+                <div id="profile-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <span class="close" onclick="hideProfileModal()">&times;</span>
+                        <div id="profile-content">
+                            <!-- Profile details will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chat" class="section">
+            <div class="container">
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <h3>Messages</h3>
+                        <div class="conversation-list" id="conversation-list">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="chat-main">
+                        <div class="chat-header">
+                            <h4 id="chat-recipient">Select a conversation</h4>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages will be displayed here -->
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Type a message...">
+                            <button onclick="sendMessage()" class="btn btn-primary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showDashboardTab('overview')">Overview</button>
+                    <button class="tab-btn" onclick="showDashboardTab('applications')" id="applications-tab">My Applications</button>
+                    <button class="tab-btn" onclick="showDashboardTab('posted-jobs')" id="posted-jobs-tab">My Jobs</button>
+                </div>
+                <div id="dashboard-content">
+                    <!-- Dashboard content will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
